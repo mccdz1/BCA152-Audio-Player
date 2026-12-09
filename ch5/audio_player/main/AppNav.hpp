@@ -42,7 +42,7 @@ namespace app
 
         Animal_t &prev(void)
         {
-            m_pos = (m_pos - 1) % m_animals.size();
+            m_pos = (m_pos - 1 + m_animals.size()) % m_animals.size();
             return m_animals[m_pos];
         }
     };

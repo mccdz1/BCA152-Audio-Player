@@ -13,10 +13,10 @@
 #include "bsp_btn.h"
 
 static const board_button_t g_btns[] = {
-    {BOARD_BTN_ID_BOOT, 0,      GPIO_NUM_0,  0},
-    {BOARD_BTN_ID_PREV, 2971UL, GPIO_NUM_NC, 0},
-    {BOARD_BTN_ID_ENTER, 2427UL, GPIO_NUM_NC, 0},
-    {BOARD_BTN_ID_NEXT, 957UL,  GPIO_NUM_NC, 0},
+    {BOARD_BTN_ID_BOOT, 0, GPIO_NUM_0,  0},
+    {BOARD_BTN_ID_PREV, 0, GPIO_NUM_10, 0},
+    {BOARD_BTN_ID_ENTER, 0, GPIO_NUM_11, 0},
+    {BOARD_BTN_ID_NEXT, 0, GPIO_NUM_12, 0},
 };
 
 static const pmod_pins_t g_pmod[2] = {
@@ -137,7 +137,8 @@ esp_err_t bsp_board_s3_box_lite_init(void)
      *       So theoretically, the sampling rate can be dynamically changed according to the MP3 frame information.
      */
     ESP_ERROR_CHECK(bsp_i2s_init(I2S_NUM_0, 16000));
-    ESP_ERROR_CHECK(bsp_codec_init(AUDIO_HAL_16K_SAMPLES));
+    /* Allow I2S playback with external DACs (e.g. MAX98357A) when no I2C codec is present */
+    bsp_codec_init(AUDIO_HAL_16K_SAMPLES);
     return ESP_OK;
 }
 
