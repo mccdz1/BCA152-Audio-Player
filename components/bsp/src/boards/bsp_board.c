@@ -42,8 +42,14 @@ static esp_err_t bsp_board_detect()
         }
         if (g_board) {
             ESP_LOGI(TAG, "Detected board: [%s]", g_board->name);
+            ret = ESP_OK;
             break;
         }
+    }
+    if (NULL == g_board) {
+        g_board = (boards_info_t *)&g_boards_info[BOARD_S3_BOX_LITE];
+        ESP_LOGW(TAG, "No codec detected; defaulting to [%s] for breadboard", g_board->name);
+        ret = ESP_OK;
     }
     return ret;
 }
