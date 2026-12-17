@@ -1,3 +1,11 @@
+# BCA152 Lab 4 · Animal Audio Player
+
+Open [Lab-4-Audio-Player](Lab-4-Audio-Player/README.md) in VS Code with PlatformIO for the ESP32-WROOM player. The folder includes the [wiring diagram](Lab-4-Audio-Player/wroom-wiring.png), the audio and display assets, and a [standalone audio pin test](Lab-4-Audio-Player/diagnostics/wroom-audio-pins/README.md).
+
+The original ESP32-S3 examples and reference chapters remain below.
+
+---
+
 # Developing-IoT-Projects-with-ESP32, Second-edition
 This is the code repository for [Developing-IoT-Projects-with-ESP32, Second-edition](https://www.packtpub.com/product/developing-iot-projects-with-esp32-2nd-edition-second-edition/9781803237688), published by Packt.
 

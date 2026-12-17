@@ -1,0 +1,21 @@
+.pio/
+sdkconfig
+sdkconfig.esp32s3_n16r8
+build/
+.vscode/
+sdkconfig.wroom
+
+sdkconfig.wroom_oled
+
+.DS_Store
+.venv/
+.env
+.env.*
+secrets.h
+.ruff_cache/
+
+# These are source assets embedded by the assembler.
+!src/screens.bin
+!src/sounds.bin
+!src/oled.bin
+!diagnostics/wroom-audio-pins/src/sounds.bin
